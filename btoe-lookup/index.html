@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BToE Quick Lookup — Behavioral Table of Elements</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-block">
+    <h1>BToE Quick Lookup</h1>
+    <p class="subtitle">Behavioral Table of Elements — fast behavior search</p>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name, symbol, meaning…  ( / )" autocomplete="off" aria-label="Search behaviors">
+    <select id="f-region" aria-label="Filter by body region">
+      <option value="">All regions</option>
+    </select>
+    <select id="f-timeframe" aria-label="Filter by deception timeframe">
+      <option value="">Any timeframe</option>
+      <option value="B">Before an answer</option>
+      <option value="D">During an answer</option>
+      <option value="A">After an answer</option>
+      <option value="Var">Variable</option>
+    </select>
+    <select id="f-propensity" aria-label="Filter by sexual propensity">
+      <option value="">Any propensity</option>
+      <option value="U">Universal</option>
+      <option value="M">Mostly males</option>
+      <option value="F">Mostly females</option>
+    </select>
+    <select id="f-sort" aria-label="Sort results">
+      <option value="name">Sort: name</option>
+      <option value="stress">Sort: stress (low → high)</option>
+      <option value="region">Sort: body region</option>
+    </select>
+    <button id="btn-import" type="button">Import CSV</button>
+    <button id="btn-reset" type="button" title="Restore built-in sample data">Reset data</button>
+    <input id="file-input" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <div class="status-row">
+    <span id="count"></span>
+    <span id="status"></span>
+  </div>
+</header>
+
+<section class="legend" id="legend" aria-label="Legend"></section>
+
+<main>
+  <div id="grid" class="grid" role="list"></div>
+  <p id="empty" class="empty" hidden>No behaviors match. Adjust the search or filters.</p>
+</main>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <div class="modal-head">
+      <div class="modal-title">
+        <span id="m-symbol" class="m-symbol"></span>
+        <h2 id="m-name"></h2>
+      </div>
+      <div class="modal-nav">
+        <button id="m-prev" type="button" title="Previous result (←)">←</button>
+        <span id="m-pos"></span>
+        <button id="m-next" type="button" title="Next result (→)">→</button>
+        <button id="m-close" type="button" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+    <div id="m-body" class="modal-body"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Unofficial quick-lookup companion for the Behavioral Table of Elements (Chase Hughes / Ellipsis). Not affiliated with or endorsed by the authors. Built-in entries are generic public examples — use “Import CSV” to load your own licensed copy of the table. Layout convention: body region top → bottom, stress/deception low → high left → right.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
