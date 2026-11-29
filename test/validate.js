@@ -42,6 +42,7 @@ const css = fs.readFileSync(path.join(appDir, "styles.css"), "utf8");
 });
 html.includes('name="viewport"') ? ok("viewport meta present") : fail("viewport meta missing");
 /@media[^{]+max-width/.test(css) ? ok("mobile media query present in styles.css") : fail("no mobile media query in styles.css");
+/\.overlay\[hidden\]\s*{\s*display:\s*none/.test(css) ? ok("overlay[hidden] guard present (modal hidden by default)") : fail("styles.css missing .overlay[hidden] display:none guard");
 const open = (css.match(/{/g) || []).length;
 const close = (css.match(/}/g) || []).length;
 open === close ? ok("css braces balanced") : fail("css braces unbalanced: " + open + " open vs " + close + " close");
