@@ -23,6 +23,10 @@ No build step and no dependencies. Either:
 
 Header row required, at minimum `symbol` and `name`. Optional columns: `region`, `stress` (1–5), `timeframe` (B/D/A/Var), `propensity` (U/M/F), `cultural`, `meaning`, `confirming`, `amplifying`, `micro`, `variable`. List fields separate multiple entries with `;` or `|`. See `sample-import.csv` for an example.
 
+## Tests / CI
+
+`node test/validate.js` checks file presence, JS syntax, the data schema, HTML references, and mobile CSS markers. `node test/smoke.test.js` runs a DOM-stubbed behavior test (render, search, filters, modal, CSV import, reset). Both run in CI on every pull request via `.github/workflows/validate.yml`.
+
 ## Data note
 
 This is an **unofficial companion tool**, not affiliated with or endorsed by Chase Hughes / Ellipsis Behavior. The built-in entries in `data.js` are generic, publicly known behavior examples written in plain language — they are not a copy of the copyrighted chart. To look up the full table, import your own licensed copy (the authors distribute the BToE as a spreadsheet) via the Import CSV button.
