@@ -38,9 +38,11 @@ const css = fs.readFileSync(path.join(appDir, "styles.css"), "utf8");
 });
 [...html.matchAll(/(?:src|href)="([^"]+)"/g)].forEach((m) => {
   if (/^https?:/.test(m[1])) return;
-  if (fs.existsSync(path.join(appDir, m[1]))) ok("ref exists " + m[1]); else fail("missing referenced file " + m[1]);
+  const p = m[1].split("?")[0];
+  if (fs.existsSync(path.join(appDir, p))) ok("ref exists " + p); else fail("missing referenced file " + p);
 });
 html.includes('name="viewport"') ? ok("viewport meta present") : fail("viewport meta missing");
+html.includes(".overlay[hidden]") ? ok("inline overlay[hidden] guard present in index.html") : fail("index.html missing inline .overlay[hidden] guard");
 /@media[^{]+max-width/.test(css) ? ok("mobile media query present in styles.css") : fail("no mobile media query in styles.css");
 /\.overlay\[hidden\]\s*{\s*display:\s*none/.test(css) ? ok("overlay[hidden] guard present (modal hidden by default)") : fail("styles.css missing .overlay[hidden] display:none guard");
 const open = (css.match(/{/g) || []).length;
