@@ -1,0 +1,5 @@
+symbol,name,region,stress,timeframe,propensity,cultural,meaning,confirming,amplifying,micro,variable
+Ht,Head Tilt,Head,1,D,U,Universal,"A sideways tilt of the head; commonly read as curiosity or interest.","Brow flash","Held eye contact",,"Conversation context"
+Ac,Arm Cross,Arms,3,D,U,Universal,"Crossing the arms over the chest; often a self-protective barrier, though context matters.","Leg crossing;Leaning back",,,"May simply indicate being cold"
+OA,Over-Apology,Verbal,4,A,U,"Varies by culture","Apologizing excessively for small things; can signal low confidence or anxiety.","Mini-confession","Avoiding eye contact",,"Cultural differences in apology norms"
+Pd,Pupil Dilation,Eyes,4,Var,U,Universal,"Widening of the pupils; associated with interest, arousal, or cognitive effort.","Blink rate change","Brow raise",Pupil dilation,Lighting conditions
